@@ -276,8 +276,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <a href="#homelab"><i>2</i><span data-it="home lab" data-en="home lab">home lab</span></a>
       <a href="#ricerca"><i>3</i><span data-it="ricerca" data-en="research">ricerca</span></a>
       <a href="#percorso"><i>4</i><span data-it="percorso" data-en="path">percorso</span></a>
-      <a href="#competenze"><i>5</i><span data-it="competenze" data-en="skills">competenze</span></a>
-      <a href="#contatti"><i>6</i><span data-it="contatti" data-en="contact">contatti</span></a>
     </nav>
     <button class="lang" id="lang" aria-label="Cambia lingua">EN</button>
   </div>
@@ -358,28 +356,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <h3>ITS Olivetti</h3>
       <div class="when" data-it="Due anni di cybersecurity" data-en="Two years of cybersecurity">Due anni di cybersecurity</div>
       <p data-it="Reti, sistemi e sicurezza: dalle basi fino alla pratica in laboratorio." data-en="Networking, systems and security: from the fundamentals to hands-on lab practice.">Reti, sistemi e sicurezza: dalle basi fino alla pratica in laboratorio.</p></div></div>
-  </div>
-</section>
-
-<section id="competenze">
-  <div class="cmd"><span class="prompt">&gt;</span><b>cat</b> competenze.yml</div>
-  <h2 data-it="Competenze" data-en="Skills">Competenze</h2>
-  <p class="sub" data-it="Punto a diventare uno specialista sia offensivo sia difensivo." data-en="I aim to become both an offensive and a defensive specialist.">Punto a diventare uno specialista sia offensivo sia difensivo.</p>
-  <div class="yml">
-    <div><h4 data-it="difesa:" data-en="defense:">difesa:</h4><ul>
-      <li data-it="SOC, analisi degli alert" data-en="SOC, alert analysis">SOC, analisi degli alert</li><li data-it="monitoraggio di rete" data-en="network monitoring">monitoraggio di rete</li><li data-it="filtraggio DNS" data-en="DNS filtering">filtraggio DNS</li><li>firewall</li></ul></div>
-    <div><h4 data-it="attacco:" data-en="offense:">attacco:</h4><ul>
-      <li>pentest</li><li data-it="sicurezza wireless" data-en="wireless security">sicurezza wireless</li><li data-it="captive portal, sperimentato" data-en="captive portal, experimented with">captive portal, sperimentato</li><li>Kali Linux</li><li data-it="sicurezza degli LLM" data-en="LLM security">sicurezza degli LLM</li></ul></div>
-    <div><h4 data-it="sistemi e codice:" data-en="systems and code:">sistemi e codice:</h4><ul>
-      <li>Linux, Windows</li><li>Python</li><li>React Native / Expo</li><li>OpenSSH, Tailscale</li><li data-it="un mio LLM, in costruzione" data-en="my own LLM, in the making">un mio LLM, in costruzione</li></ul></div>
-  </div>
-</section>
-
-<section id="contatti">
-  <div class="cmd"><span class="prompt">&gt;</span><b>cat</b> contatti.txt</div>
-  <h2 data-it="Contatti" data-en="Contact" style="margin-bottom:22px">Contatti</h2>
-  <div class="input">
-    <div class="links" id="links"></div>
   </div>
 </section>
 
@@ -581,7 +557,7 @@ $('stack').innerHTML=PROJECTS.map((p,i)=>{
 
 /* contact buttons */
 const box=$('links');
-LINKS.forEach((l,i)=>{
+if(box)LINKS.forEach((l,i)=>{
   const el=document.createElement(l.url?'a':'button');
   el.className='btn'+(i===0?' main':'');
   el.textContent=l.label;
